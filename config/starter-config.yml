@@ -17,7 +17,7 @@ backendConnectors:
   - name: my-clickhouse-data-source
     type: clickhouse-os
     config:
-      url: "clickhouse://clickhouse:9000"
+      url: "clickhouse://clickhouse:9000/passivedns"
       adminUrl: "http://localhost:8123/play"
 ingestStatistics: true
 processors:

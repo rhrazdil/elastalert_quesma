@@ -36,7 +36,7 @@ alert_text: "More than 5 error events detected in the last minutes"
 
 
 # Timestamp field
-timestamp_field: "@timestamp"
+timestamp_field: "timestamp"
 
 # Timestamp type - custom format for ClickHouse
 timestamp_type: "custom"
