@@ -1,0 +1,24 @@
+{
+  "elastalert_status_past" : {
+    "mappings" : {
+      "past_elastalert" : {
+        "properties" : {
+          "@timestamp" : {
+            "type" : "date",
+            "format" : "dateOptionalTime"
+          },
+          "aggregate_id" : {
+            "type" : "keyword"
+          },
+          "match_body" : {
+            "type" : "object",
+            "enabled" : false
+          },
+          "rule_name" : {
+            "type" : "keyword"
+          }
+        }
+      }
+    }
+  }
+}

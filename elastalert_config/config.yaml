@@ -1,0 +1,88 @@
+# ElastAlert2 Configuration
+rules_folder: /opt/elastalert/rules
+
+# Elasticsearch host and port - initially connect directly to ES
+es_host: quesma
+es_port: 8080
+
+# Elasticsearch index to write alerts to
+writeback_index: elastalert
+
+# Alert time limit, execution will be stopped after this time
+alert_time_limit:
+  days: 2
+
+# Run frequency in minutes  
+run_every:
+  minutes: 1
+
+# Buffer time for queries, in minutes
+buffer_time:
+  minutes: 15
+
+# Realert time, in minutes
+realert:
+  minutes: 5
+
+# Maximum realert time
+max_realert:
+  hours: 24
+
+# Disable SSL verification
+verify_certs: false
+
+# Use SSL for Elasticsearch
+use_ssl: false
+
+# ElastAlert2 specific settings
+writeback_alias: elastalert_alerts
+
+# Create indices if they don't exist
+create_index_opts:
+  include_mappings_in_template: true
+  mappings:
+    properties:
+      '@timestamp':
+        type: date
+        format: dateOptionalTime
+      alert_time:
+        type: date
+        format: dateOptionalTime
+
+# Disable Elasticsearch version check (for compatibility)
+disable_es_version_check: true
+
+# Alert logging
+alert_log_file: /opt/elastalert/logs/elastalert.log
+
+# Logging level
+log_level: INFO
+
+# Log format
+log_format: '%(asctime)s %(levelname)s %(name)s %(message)s'
+
+# Timestamp format
+timestamp_format: '%Y-%m-%d %H:%M:%S'
+
+# Scan subdirectories
+scan_subdirectories: false
+
+# Disable rules on error
+disable_rules_on_error: false
+
+# Notify on error
+notify_email: false
+
+# SMTP settings (if using email alerts)
+# smtp_host: localhost
+# smtp_port: 25
+# smtp_ssl: false
+# smtp_user: ''
+# smtp_pass: ''
+# from_addr: ''
+# reply_to: ''
+
+# Slack settings (if using Slack alerts)
+# slack_webhook_url: ''
+# slack_username_override: 'ElastAlert'
+# slack_emoji_override: ':warning:'
