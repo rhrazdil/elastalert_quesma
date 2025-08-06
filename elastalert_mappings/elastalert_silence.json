@@ -1,0 +1,17 @@
+{
+  "mappings": {
+    "properties": {
+      "@timestamp": {
+        "type": "date",
+        "format": "dateOptionalTime"
+      },
+      "rule_name": {
+        "type": "keyword"
+      },
+      "until": {
+        "type": "date",
+        "format": "dateOptionalTime"
+      }
+    }
+  }
+}

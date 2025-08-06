@@ -1,0 +1,28 @@
+{
+  "mappings": {
+    "properties": {
+      "@timestamp": {
+        "type": "date",
+        "format": "dateOptionalTime"
+      },
+      "endtime": {
+        "type": "date"
+      },
+      "hits": {
+        "type": "long"
+      },
+      "matches": {
+        "type": "long"
+      },
+      "rule_name": {
+        "type": "keyword"
+      },
+      "starttime": {
+        "type": "date"
+      },
+      "time_taken": {
+        "type": "float"
+      }
+    }
+  }
+}

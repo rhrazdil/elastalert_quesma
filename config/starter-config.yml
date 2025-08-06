@@ -17,7 +17,8 @@ backendConnectors:
   - name: my-clickhouse-data-source
     type: clickhouse-os
     config:
-      url: "clickhouse://clickhouse:9000/passivedns"
+      url: "clickhouse://clickhouse:9000"
+      database: "passivedns"
       adminUrl: "http://localhost:8123/play"
 ingestStatistics: true
 processors:
@@ -66,22 +67,12 @@ processors:
             - my-minimal-elasticsearch
         "passivedns":
           useCommonTable: false
-          tableName: "passivedns"
+          tableName: "passivedns_v2"
           target:
             - my-clickhouse-data-source
-          schemaOverrides:
-            fields:
-              "@timestamp":
-                type: "date"
-              "query":
-                type: "keyword"
-              "answer":
-                type: "keyword"
-              "query_type":
-                type: "keyword"
         "*":
           useCommonTable: false
-          tableName: "passivedns"
+          tableName: "passivedns_v2"
           target:
             - my-clickhouse-data-source
   - name: my-ingest-processor
@@ -129,22 +120,12 @@ processors:
             - my-minimal-elasticsearch
         "passivedns":
           useCommonTable: false
-          tableName: "passivedns"
+          tableName: "passivedns_v2"
           target:
             - my-clickhouse-data-source
-          schemaOverrides:
-            fields:
-              "@timestamp":
-                type: "date"
-              "query":
-                type: "keyword"
-              "answer":
-                type: "keyword"
-              "query_type":
-                type: "keyword"
         "*":
           useCommonTable: false
-          tableName: "passivedns"
+          tableName: "passivedns_v2"
           target:
             - my-clickhouse-data-source
 pipelines:

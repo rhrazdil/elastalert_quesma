@@ -45,26 +45,26 @@ services:
     volumes:
       - elasticsearch_data:/usr/share/elasticsearch/data
 
-  # kibana:
-  #   image: docker.elastic.co/kibana/kibana:7.17.23
-  #   environment:
-  #     ELASTICSEARCH_HOSTS: '["http://quesma:8080"]'
-  #     XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: 'QUESMAQUESMAQUESMAQUESMAQUESMAQUESMAQUESMAQUESMA' # Just to get rid of annoying ERROR in logs
-  #   depends_on:
-  #     quesma:
-  #       condition: service_healthy
-  #     elasticsearch:
-  #       condition: service_healthy
-  #   ports:
-  #     - "5601:5601"
-  #   restart: unless-stopped
-  #   healthcheck:
-  #     test: "curl -s http://localhost:5601/api/status >/dev/null || exit 1"
-  #     start_period: 2m
-  #     interval: 1s
-  #     timeout: 1s
-  # #    volumes:
-  # #      - ./kibana/config/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.17.23
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://quesma:8080"]'
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: 'QUESMAQUESMAQUESMAQUESMAQUESMAQUESMAQUESMAQUESMA' # Just to get rid of annoying ERROR in logs
+    depends_on:
+      quesma:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    ports:
+      - "5601:5601"
+    restart: unless-stopped
+    healthcheck:
+      test: "curl -s http://localhost:5601/api/status >/dev/null || exit 1"
+      start_period: 2m
+      interval: 1s
+      timeout: 1s
+  #    volumes:
+  #      - ./kibana/config/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
   clickhouse:
     # user: 'default', no password
     image: clickhouse/clickhouse-server:24.5.3.5-alpine
