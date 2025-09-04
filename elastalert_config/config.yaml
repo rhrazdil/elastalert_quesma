@@ -18,7 +18,7 @@ run_every:
 
 # Buffer time for queries, in minutes
 buffer_time:
-  minutes: 15
+  minutes: 5
 
 # Realert time, in minutes
 realert:
@@ -28,26 +28,26 @@ realert:
 max_realert:
   hours: 24
 
+# Maximum query size, ISSUE: Unfortunately, this is sent in path query parameter, and quesma ignores it.
+max_query_size: 100000
+
 # Disable SSL verification
 verify_certs: false
 
 # Use SSL for Elasticsearch
 use_ssl: false
 
-# ElastAlert2 specific settings
-writeback_alias: elastalert_alerts
-
 # Create indices if they don't exist
-create_index_opts:
-  include_mappings_in_template: true
-  mappings:
-    properties:
-      '@timestamp':
-        type: date
-        format: dateOptionalTime
-      alert_time:
-        type: date
-        format: dateOptionalTime
+# create_index_opts:
+#   include_mappings_in_template: true
+#   mappings:
+#     properties:
+#       '@timestamp':
+#         type: date
+#         format: dateOptionalTime
+#       alert_time:
+#         type: date
+#         format: dateOptionalTime
 
 # Disable Elasticsearch version check (for compatibility)
 disable_es_version_check: true
@@ -56,7 +56,7 @@ disable_es_version_check: true
 alert_log_file: /opt/elastalert/logs/elastalert.log
 
 # Logging level
-log_level: INFO
+log_level: DEBUG
 
 # Log format
 log_format: '%(asctime)s %(levelname)s %(name)s %(message)s'

@@ -1,0 +1,29 @@
+type: frequency
+index: passivedns
+num_events: 1
+query_key: source_ip
+run_every:
+    minutes: 1
+timeframe:
+    minutes: 5
+filter:
+    -
+        query_string:
+            query: "client_id: \"11196\""
+    -
+        query_string:
+            query: 'source_ip: (192.168.0.1) AND NOT source_ip: (176.0.0.1) AND domain_l2: (amazon.com) AND NOT domain_l2: (lamer.com) AND answer: SERVFAIL AND query_type: A'
+alert:
+    -
+        post:
+            http_post_static_payload:
+                base64: eyJhZGRyZXNzZXMiOiJkZXQtdGVzdCtyYWRpbXRlc3RjdXN0b21lckB3aGFsZWJvbmUuaW8iLCJzdWJqZWN0IjoiV2hhbGVib25lIEFsZXJ0OiBETlMtY291bnQgb2YgdW5pcXVlIHJlcXMgZnJvbSBJUCBib3RoIChSYWRpbSB0ZXN0aW5nKSIsImJvZHkiOiJUaGUgSVAgYWRkcmVzcyAlY2xpZW50JSBoYXMgcmVhY2hlZCB0aGUgZGVmaW5lZCBsaW1pdCBvZiAxMDAgdW5pcXVlIHJlcXVlc3RzIGF0ICVAdGltZXN0YW1wJSIsImFyZ3VtZW50cyI6WyJAdGltZXN0YW1wIiwiY2xpZW50Il0sImFsZXJ0X3RlbXBsYXRlX2lkIjoxMSwiYWN0aW9uIjoiZW1haWwifQ==
+http_post_url: 'http://alert-logger:8080/enqueue/alert'
+http_post_all_values: true
+
+# Timestamp field
+timestamp_field: "timestamp"
+
+# Timestamp type - custom format for ClickHouse
+timestamp_type: "custom"
+timestamp_format: "%Y-%m-%d %H:%M:%S.%f %z %Z"

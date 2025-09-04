@@ -20,7 +20,7 @@ backendConnectors:
       url: "clickhouse://clickhouse:9000"
       database: "passivedns"
       adminUrl: "http://localhost:8123/play"
-ingestStatistics: true
+# ingestStatistics: true 
 processors:
   - name: my-query-processor
     type: quesma-v1-processor-query
@@ -29,33 +29,6 @@ processors:
         "elastalert_status":
           target:
             - my-minimal-elasticsearch
-        "elastalert_status_status":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_status_silence":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_silence":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_error":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_status_error":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_status_past":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_past":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_status":
-          target:
-            - my-minimal-elasticsearch
         "elastalert":
           target:
             - my-minimal-elasticsearch
@@ -72,9 +45,8 @@ processors:
             - my-clickhouse-data-source
         "*":
           useCommonTable: false
-          tableName: "passivedns_v2"
           target:
-            - my-clickhouse-data-source
+            - my-minimal-elasticsearch
   - name: my-ingest-processor
     type: quesma-v1-processor-ingest
     config:
@@ -82,33 +54,6 @@ processors:
         "elastalert_status":
           target:
             - my-minimal-elasticsearch
-        "elastalert_status_status":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_status_silence":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_silence":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_error":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_status_error":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_status_past":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_past":
-          target:
-            - my-minimal-elasticsearch
-        "elastalert_internal_status_status":
-          target:
-            - my-minimal-elasticsearch
         "elastalert":
           target:
             - my-minimal-elasticsearch
@@ -125,9 +70,8 @@ processors:
             - my-clickhouse-data-source
         "*":
           useCommonTable: false
-          tableName: "passivedns_v2"
           target:
-            - my-clickhouse-data-source
+            - my-minimal-elasticsearch
 pipelines:
   - name: my-pipeline-elasticsearch-query-clickhouse
     frontendConnectors: [ elastic-query ]

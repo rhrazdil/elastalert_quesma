@@ -1,6 +1,6 @@
 services:
   quesma:
-    image: quesma/quesma:latest
+    image: quesma_fuzzy:3 # quesma/quesma:latest
     environment:
       - QUESMA_elasticsearch_url=http://elasticsearch:9200
       - QUESMA_port=8080
@@ -51,8 +51,6 @@ services:
       ELASTICSEARCH_HOSTS: '["http://quesma:8080"]'
       XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: 'QUESMAQUESMAQUESMAQUESMAQUESMAQUESMAQUESMAQUESMA' # Just to get rid of annoying ERROR in logs
     depends_on:
-      quesma:
-        condition: service_healthy
       elasticsearch:
         condition: service_healthy
     ports:
@@ -82,15 +80,40 @@ services:
       timeout: 1s
       start_period: 1m
   
+#harbor.whalebone.io/whalebone/elastalert:5
   elastalert:
     image: harbor.whalebone.io/development/elastalert:2.0.0
     container_name: elastalert
     volumes:
       - ./elastalert_config:/opt/elastalert/config
       - ./elastalert_rules:/opt/elastalert/rules
+    # environment:
+    #   - ES_HOST=quesma
+    #   - ES_PORT=8080
+    #   - ES_USE_SSL=false
+    #   - ES_USERNAME=""
+    #   - ES_PASSWORD=""
+    #   - ES_URL_PREFIX=""
     depends_on:
       - elasticsearch
     command: ["--verbose"]
+
+  # elastalert:
+  #   image: jertel/elastalert2:2.3.0
+  #   container_name: elastalert
+  #   volumes:
+  #     - ./elastalert_config/config.yaml:/opt/elastalert/config.yaml
+  #     - ./elastalert_rules:/opt/elastalert/rules
+  #   environment:
+  #     - ES_HOST=quesma
+  #     - ES_PORT=8080
+  #     - ES_USE_SSL=false
+  #     - ES_USERNAME=""
+  #     - ES_PASSWORD=""
+  #     - ES_URL_PREFIX=""
+  #   depends_on:
+  #     - elasticsearch
+  #   command: ["--verbose"]
 
   alert-logger:
     build: ./alert_logger

@@ -1,0 +1,35 @@
+type: frequency
+index: passivedns
+num_events: 1
+run_every:
+    minutes: 5
+doc_type: logs
+use_terms_query: false
+terms_size: 1000
+query_key: domain_l2
+timeframe:
+    minutes: 5
+filter:
+    -
+        query_string:
+            query: "client_id:\"111961\" AND domain_l2:lamer.cz~1 AND NOT domain_l2:lamer.cz AND NOT answer: (NXDOMAIN OR REFUSED OR SERVFAIL)"
+    -
+        query_string:
+            query: "NOT domain_l2: (lameri.cz)"
+attach_related: false
+realert:
+    minutes: 0
+alert:
+    -
+        post:
+            http_post_static_payload:
+                base64: eyJhZGRyZXNzZXMiOiJkZXQtdGVzdCtyYWRpbXRlc3RjdXN0b21lckB3aGFsZWJvbmUuaW8iLCJzdWJqZWN0IjoiV2hhbGVib25lIEFsZXJ0OiBob21vZ3JhcGggYXR0YWNrIChSYWRpbSB0ZXN0aW5nKSIsImJvZHkiOiJTcGVjaWZpZWQgZG9tYWluOiBsYW1lci5jeiBcblF1ZXJ5OiAlcXVlcnklIFxuUXVlcnkgdHlwZTogJXF1ZXJ5X3R5cGUlIFxuVGltZXN0YW1wOiAlQHRpbWVzdGFtcCUgXG5DbGllbnQgSVA6ICVjbGllbnQlIiwiYXJndW1lbnRzIjpbIkB0aW1lc3RhbXAiLCJkb21haW5fbDIiLCJxdWVyeV90eXBlIiwicXVlcnkiLCJjbGllbnQiXSwiYWxlcnRfdGVtcGxhdGVfaWQiOjEyLCJhY3Rpb24iOiJlbWFpbCJ9
+http_post_url: 'http://alert-logger:8080/enqueue/alert'
+http_post_all_values: true
+
+# Timestamp field
+timestamp_field: "timestamp"
+
+# Timestamp type - custom format for ClickHouse
+timestamp_type: "custom"
+timestamp_format: "%Y-%m-%d %H:%M:%S.%f %z %Z"

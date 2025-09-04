@@ -40,11 +40,4 @@ timestamp_field: "timestamp"
 
 # Timestamp type - custom format for ClickHouse
 timestamp_type: "custom"
-timestamp_format: "%Y-%m-%d %H:%M:%S %z %Z"
-
-# Use UTC timezone
-use_utc: true 
-
-clickhouse:
-  definitely_not_supported: true
-  surely_unknown: true
+timestamp_format: "%Y-%m-%d %H:%M:%S.%f"

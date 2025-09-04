@@ -1,0 +1,35 @@
+name: Increase Traffic Rule
+type: spike
+index: passivedns
+alert_text_type: alert_text_only
+alert_text: front.alerts.type.spike.subject
+run_every:
+    minutes: 1
+alert_text_args:
+    - 'timestamp'
+threshold_ref: 2
+spike_height: 1.5
+spike_type: up
+timeframe:
+    minutes: 2
+filter:
+    -
+        query_string:
+            query: "client_id: \"111961\""
+    -
+        query_string:
+            query: 'answer: NXDOMAIN AND query_type: A'
+alert:
+    -
+        post:
+            http_post_static_payload:
+                base64: eyJhZGRyZXNzZXMiOiJkZXQtdGVzdCtyYWRpbXRlc3RjdXN0b21lckB3aGFsZWJvbmUuaW8iLCJzdWJqZWN0IjoiNTAgU3Bpa2UgaW4gTlhET01BSU4gcmVzcG9uc2VzIG9mIEEgcmVxdWVzdHMgKFJhZGltIHRlc3RpbmcpLiIsImJvZHkiOiJXaGFsZWJvbmUgZGV0ZWN0ZWQgc3Bpa2UgaW4gTlhET01BSU4gcmVzcG9uc2VzIG9mIEEgcmVxdWVzdHMgb2YgbW9yZSB0aGFuIDUwIGF0ICV0aW1lc3RhbXAlLiIsImFyZ3VtZW50cyI6WyJ0aW1lc3RhbXAiXSwiYWxlcnRfdGVtcGxhdGVfaWQiOjEsImFjdGlvbiI6ImVtYWlsIn0=
+http_post_url: 'http://alert-logger:8080/enqueue/alert'
+http_post_all_values: true
+
+# Timestamp field
+timestamp_field: "timestamp"
+
+# Timestamp type - custom format for ClickHouse
+timestamp_type: "custom"
+timestamp_format: "%Y-%m-%d %H:%M:%S.%f %z %Z"

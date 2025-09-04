@@ -1,7 +1,7 @@
 
-containers: ## Start all containers (elastalert, elasticsearch, clickhouse, alert-logger, quesma)
+containers: ## Start all containers (elastalert, elasticsearch, clickhouse, alert-logger)
 	@echo "Starting all containers..."
-	docker compose up -d kibana elasticsearch clickhouse alert-logger quesma
+	docker compose up -d kibana elasticsearch clickhouse alert-logger
 	@echo "Waiting for services to be healthy..."
 	@echo "This may take a few minutes..."
 	docker compose exec clickhouse clickhouse-client --query "SELECT 1" --max_execution_time=60 || (echo "Waiting for ClickHouse..." && sleep 10)
@@ -9,20 +9,16 @@ containers: ## Start all containers (elastalert, elasticsearch, clickhouse, aler
 		echo "Waiting for Elasticsearch..."; \
 		sleep 5; \
 	done
-	@while ! curl -s http://localhost:8080/_cluster/health >/dev/null 2>&1; do \
-		echo "Waiting for Quesma..."; \
-		sleep 5; \
-	done
-	@echo "✅ All containers are up and running!"
+	
+	@echo "✅ Containers are up and running!"
 	@echo ""
 	@echo "Services available at:"
-	@echo "  - Quesma Proxy:    http://localhost:8080"
 	@echo "  - Elasticsearch:   http://localhost:9201"
 	@echo "  - ClickHouse:      http://localhost:8123"
 	@echo "  - Alert Logger:    http://localhost:8081"
 	@echo "  - Kibana:          http://localhost:5601"
 	@echo ""
-	@echo "Run 'make init' to initialize databases and 'make elastalert' to start ElastAlert"
+	@echo "Run 'make init' to initialize databases, 'make quesma' and 'make elastalert' to start Quesma and ElastAlert"
 
 init: init-clickhouse init-elastalert ## Initialize ClickHouse database and ElasticAlert indexes
 	@echo "✅ All databases and indexes initialized successfully!"
@@ -73,6 +69,7 @@ init-clickhouse: ## Initialize ClickHouse databases and tables
 	ORDER BY (client_id, toUnixTimestamp(timestamp)) \
 	TTL toDateTime(timestamp) + toIntervalDay(90) \
 	SETTINGS index_granularity = 8192, ttl_only_drop_parts = 1"
+
 	@echo "✅ ClickHouse initialized with passivedns database"
 
 init-elastalert: ## Initialize ElasticAlert indexes via Quesma proxy
@@ -98,6 +95,17 @@ init-elastalert: ## Initialize ElasticAlert indexes via Quesma proxy
 		-d @elastalert_mappings/elastalert_silence.json \
 		-w "\\n" -s || echo "Index already exists or creation failed"
 	@echo "✅ ElasticAlert indexes initialized"
+
+quesma: ## Start Quesma container
+	@echo "Starting Quesma container..."
+	docker compose up -d quesma
+	@while ! curl -s http://localhost:8080/_cluster/health >/dev/null 2>&1; do \
+		echo "Waiting for Quesma..."; \
+		sleep 5; \
+	done
+	@echo "Service available at:"
+	@echo "  - Quesma:          http://localhost:9999"
+	@echo "✅ Quesma container started"
 
 elastalert: ## Start ElasticAlert container
 	@echo "Starting ElasticAlert container..."

@@ -1,0 +1,32 @@
+type: frequency
+index: passivedns
+num_events: 1
+alert_text_type: alert_text_only
+alert_text: front.alerts.type.frequency.subject
+alert_text_args:
+    - 'timestamp'
+run_every:
+    minutes: 2
+timeframe:
+    minutes: 15
+filter:
+    -
+        query_string:
+            query: "client_id: \"111961\""
+    -
+        query_string:
+            query: 'answer: SERVFAIL AND query_type: A'
+alert:
+    -
+        post:
+            http_post_static_payload:
+                base64: eyJhZGRyZXNzZXMiOiJkZXQtdGVzdCtyYWRpbXRlc3RjdXN0b21lckB3aGFsZWJvbmUuaW8iLCJzdWJqZWN0IjoiVG9vIG1hbnkgKDEwKSBTRVJWRkFJTCByZXNwb25zZXMgb2YgQSByZXF1ZXN0cyBpbiAxNSBtaW51dGVzIChSYWRpbSB0ZXN0aW5nKS4iLCJib2R5IjoiV2hhbGVib25lIGRldGVjdGVkIG1vcmUgdGhhbiAxMCBTRVJWRkFJTCByZXNwb25zZXMgb2YgQSByZXF1ZXN0cyBhdCAldGltZXN0YW1wJS4iLCJhcmd1bWVudHMiOlsidGltZXN0YW1wIl0sImFsZXJ0X3RlbXBsYXRlX2lkIjoyLCJhY3Rpb24iOiJlbWFpbCJ9
+http_post_url: 'http://alert-logger:8080/enqueue/alert'
+http_post_all_values: true
+
+# Timestamp field
+timestamp_field: "timestamp"
+
+# Timestamp type - custom format for ClickHouse
+timestamp_type: "custom"
+timestamp_format: "%Y-%m-%d %H:%M:%S.%f %z %Z"

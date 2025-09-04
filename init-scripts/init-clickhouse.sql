@@ -42,12 +42,3 @@ ORDER BY (client_id, toUnixTimestamp(timestamp))
 TTL toDateTime(timestamp) + toIntervalDay(90)
 SETTINGS index_granularity = 8192, ttl_only_drop_parts = 1;
 
--- Create a view that maps timestamp to @timestamp for Quesma compatibility
-CREATE VIEW IF NOT EXISTS passivedns.passivedns AS 
-SELECT *, timestamp AS `@timestamp` FROM passivedns.passivedns_v2;
-
--- Insert sample data for testing
-INSERT INTO passivedns.passivedns_v2 VALUES 
-('2025-08-04 12:51:15.234', '192.168.1.100', '192.168.1.100', 12345, 'Example ISP', 'IN', 'error', 'client-001', 'device-abc123', false, 'com', 'example.com', 'subdomain.example.com', 'US', 'subdomain.example.com', 'A', 1001, '8.8.8.8', '10.0.0.5', 54321, 'segment-1', 'brand-alpha', ['internal', 'trusted'], 300, false, 'workstation-01', 0, 'UDP', false),
-('2025-08-05 10:30:45.567', '1.1.1.1', '1.1.1.1', 13335, 'Cloudflare', 'IN', 'info', 'client-002', 'device-def456', false, 'org', 'cloudflare.com', 'dns.cloudflare.com', 'US', 'dns.cloudflare.com', 'A', 1002, '1.1.1.1', '192.168.1.10', 53123, 'segment-2', 'brand-beta', ['external', 'dns'], 3600, false, 'server-02', 0, 'TCP', false),
-('2025-08-05 11:15:20.123', '8.8.8.8', '8.8.8.8', 15169, 'Google', 'IN', 'warning', 'client-003', 'device-ghi789', true, 'com', 'google.com', 'dns.google.com', 'US', 'dns.google.com', 'AAAA', 1003, '8.8.8.8', '10.0.1.20', 48912, 'segment-1', 'brand-alpha', ['external', 'google'], 300, false, 'workstation-03', 0, 'UDP', true);
